@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Maggi After Segs</title>
+<meta name="description" content="Order Maggi and snacks from Maggi After Segs."><link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff1e6;--card:#fff;--ink:#3d1a03;--brown:#8f3f08;--on:#fff;--line:#f0c7a8;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#241105;--card:#361c0b;--ink:#ffe9d8;--brown:#ffa970;--on:#2b1202;--line:#6b3a1c}}
+:root[data-theme=dark]{--bg:#241105;--card:#361c0b;--ink:#ffe9d8;--brown:#ffa970;--on:#2b1202;--line:#6b3a1c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lora,Georgia,serif}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.15;margin:0 0 .6rem}h1{font-size:clamp(2rem,5vw,3.4rem)}
+[hidden]{display:none!important}a{color:var(--brown)}
+header{background:#ff914d;display:flex;gap:1rem;align-items:center;padding:.8rem 1rem;position:sticky;top:env(safe-area-inset-top,0);z-index:2}
+header a{color:#2b1202;font-weight:600;text-decoration:none}header a:first-child{margin-right:auto;font:700 1.4rem 'Playfair Display',serif}
+main{max-width:960px;margin:auto;padding:1.5rem 1rem}
+#cover{background:#ff914d;color:#2b1202;min-height:100vh;display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:center;padding:1rem}
+#cover img{max-width:100%;max-height:82vh;border-radius:6px}#cover div{max-width:20rem;text-align:center}
+button,.btn{font:600 1rem Lora,serif;border:0;border-radius:999px;background:var(--brown);color:var(--on);padding:.7rem 1.4rem;min-height:44px;cursor:pointer;text-decoration:none;display:inline-block}
+#cover .btn{background:#7a3305;color:#fff;font-size:1.2rem}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem}
+.row{display:flex;gap:.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+fieldset{border:0;padding:0;margin:.7rem 0;min-height:3.6rem}label{font-weight:600}fieldset label{margin-right:.8rem;font-weight:400;display:inline-block;padding:.3rem 0}
+input:not([type=radio]),select{font:inherit;width:100%;padding:.65rem;border:1px solid var(--brown);border-radius:8px;background:var(--card);color:var(--ink);margin:.2rem 0 .8rem}
+.q button{padding:0;width:44px;background:none;color:var(--brown);border:2px solid var(--brown)}.q{display:flex;align-items:center;gap:.6rem}
+.err{color:var(--brown);font-weight:600}footer{text-align:center;padding:1.5rem;font-size:.9rem}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(1rem + env(safe-area-inset-bottom,0px));background:#3d1a03;color:#fff;padding:.6rem 1.2rem;border-radius:999px}
+#toast:empty{display:none}
+main{max-width:1100px}header{flex-wrap:wrap}header a{padding:.4rem 0}header a:first-child{font-size:clamp(1.15rem,5vw,1.5rem)}
+#cover{min-height:100svh;align-content:center}#cover img{width:auto;height:auto;max-height:88svh}
+.dish{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+#full{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));align-items:start}#done,#lock{max-width:34rem}
+@media(orientation:portrait){#cover{gap:.5rem}#cover img{max-height:62svh}#cover h1{font-size:clamp(1.7rem,6vw,3rem);margin:0}#cover p{margin:.3rem 0 .8rem}}
+</style></head><body>
+<section id="cover"><img src="cover.jpg" width="736" height="1308" fetchpriority="high" alt="Maggi: a bowl of noodles with chopsticks, sizzling offer">
+<div><h1>Maggi After Segs</h1><p>Pick your bowl and spice level, then tell us where to bring it.</p><a class="btn" href="#menu">View Menu</a></div></section>
+<header hidden><a href="#">Maggi After Segs</a><a href="#menu">Menu</a><a href="#cart">Cart (<span id="count">0</span>)</a></header>
+<main>
+<section id="menu" hidden><h1>Menu</h1><div class="grid" id="items"></div><p><a class="btn" href="#cart">Review cart</a></p></section>
+<section id="cart" hidden><h1>Your order</h1>
+<div id="empty" class="card"><p>Your cart is empty.</p><a class="btn" href="#menu">View Menu</a></div>
+<div id="full" class="grid"><div class="card"><div id="lines"></div><h2>Total <span id="total"></span></h2><p>No payment is collected on this site.</p></div>
+<form class="card" id="details" novalidate><h2>Delivery details</h2>
+<label for="name">Name</label><input id="name" autocomplete="name" maxlength="60" required>
+<label for="room">Room Number</label><input id="room" maxlength="10" required>
+<label for="tower">Tower Number</label><input id="tower" maxlength="10" required>
+<label for="phone">Phone Number</label><input id="phone" type="tel" autocomplete="tel" maxlength="16" required>
+<p class="err" id="err" role="alert"></p><button type="button" id="place">Place order</button></form></div>
+<div id="done" class="card" role="status" hidden></div></section>
+<section id="kitchen" hidden><h1>Kitchen checklist</h1>
+<form id="lock" class="card" novalidate><label for="pw">Password</label><input id="pw" type="password" autocomplete="off"><p class="err" id="kerr" role="alert"></p><button type="button" id="unlock">Open checklist</button></form>
+<div id="orders" class="grid" aria-live="polite"></div></section>
+</main>
+<footer hidden><a href="#kitchen">Kitchen staff</a></footer><div id="toast" role="status"></div>
+<script src="config.js"></script>
+<script>
+const M={mm:['Masala Maggi',59,1],cm:['Cheese Maggi',79,1],em:['Egg Maggi',89,1],mo:['Masala Oats',59,1],na:['Nachos',79],be:['Boiled Egg',19]};
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+let cart=[];try{cart=JSON.parse(localStorage.cart||'[]').filter(l=>M[l.id])}catch{}
+const C=window.CONFIG||{},SDK='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+let fb;const load=()=>fb||(fb=(async()=>{if(!C.firebase?.apiKey)throw'setup';
+const[A,U,F]=await Promise.all(['app','auth','firestore'].map(n=>import(SDK+n+'.js')));const app=A.initializeApp(C.firebase);
+return{U,F,auth:U.initializeAuth(app,{persistence:U.inMemoryPersistence}),db:F.getFirestore(app)}})().catch(e=>{fb=null;throw e}));
+const step=(a,n)=>`<span class="q"><button type="button" data-${a}="-1" aria-label="Decrease ${n}">−</button><output>1</output><button type="button" data-${a}="1" aria-label="Increase ${n}">+</button></span>`;
+$('#items').innerHTML=Object.entries(M).map(([id,[n,p,s]])=>`<article class="card" data-id="${id}"><img class="dish" src="${n.toLowerCase().replaceAll(' ','-')}.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="row"><h3>${n}</h3><strong>₹${p}</strong></div>
+<fieldset>${s?'<legend>Spice level</legend>'+['Mild','Medium','Spicy'].map(v=>`<label><input type="radio" name="${id}" value="${v}" ${v=='Medium'?'checked':''}> ${v}</label>`).join(''):'<p>Spice level does not apply.</p>'}</fieldset>
+<div class="row">${step('q',n)}<button type="button" data-add aria-label="Add ${n} to cart">Add to cart</button></div></article>`).join('');
+const sum=a=>a.reduce((t,l)=>t+M[l.id][1]*l.qty,0),label=l=>M[l.id][0]+(l.spice?', '+l.spice:'');
+function draw(){try{localStorage.cart=JSON.stringify(cart)}catch{}
+$('#count').textContent=cart.reduce((t,l)=>t+l.qty,0);$('#empty').hidden=cart.length>0||!$('#done').hidden;$('#full').hidden=!cart.length;$('#total').textContent='₹'+sum(cart);
+$('#lines').innerHTML=cart.map((l,i)=>`<div class="row" data-i="${i}"><p><strong>${label(l)}</strong><br>${M[l.id][2]?'':'No spice level. '}₹${M[l.id][1]*l.qty}</p>${step('c',label(l)).replace('>1<','>'+l.qty+'<')}</div>`).join('')}
+let timer;const toast=t=>{$('#toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',2500)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('[data-id]');
+if(b.dataset.q){const o=card.querySelector('output');o.textContent=Math.min(20,Math.max(1,+o.textContent+ +b.dataset.q))}
+if('add'in b.dataset){const id=card.dataset.id,spice=card.querySelector(':checked')?.value||'',qty=+card.querySelector('output').textContent,l=cart.find(x=>x.id==id&&x.spice==spice);
+l?l.qty=Math.min(20,l.qty+qty):cart.push({id,spice,qty});$('#done').hidden=true;draw();toast('Added to cart: '+M[id][0])}
+if(b.dataset.c){const i=+b.closest('[data-i]').dataset.i;cart[i].qty=Math.min(20,cart[i].qty+ +b.dataset.c);if(cart[i].qty<1)cart.splice(i,1);draw()}});
+for(const [f,b] of [['#details','#place'],['#lock','#unlock']])$(f).onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$(b).click()}};
+$('#place').onclick=async()=>{const v={};let bad;for(const k of['name','room','tower','phone']){const el=$('#'+k);v[k]=el.value.trim();const ok=k=='phone'?/^(\+91|91|0)?\d{10}$/.test(v[k].replace(/[\s-]/g,'')):!!v[k];el.setAttribute('aria-invalid',!ok);if(!ok)bad=bad||el}
+if(bad){$('#err').textContent=bad.id=='phone'&&v.phone?'Enter a 10-digit phone number.':'Fill in your name, room number, tower number and phone number.';return bad.focus()}
+if(!cart.length)return;const btn=$('#place');btn.disabled=true;$('#err').textContent='Sending your order…';
+try{const{U,F,auth,db}=await load();if(!auth.currentUser)await U.signInAnonymously(auth);
+const order={...v,items:cart.map(l=>({...l})),status:'New',time:F.serverTimestamp()};
+await F.addDoc(F.collection(db,'orders'),order);
+$('#done').innerHTML=`<h2>Order placed</h2><p>${esc(v.name)}, room ${esc(v.room)}, tower ${esc(v.tower)}<br>Phone ${esc(v.phone)}</p><ul>${order.items.map(l=>`<li>${l.qty} × ${label(l)}</li>`).join('')}</ul><p><strong>Total ₹${sum(order.items)}</strong></p><a class="btn" href="#menu">Order more</a>`;
+$('#done').hidden=false;cart=[];draw();$('#err').textContent=''}
+catch(e){$('#err').textContent=e=='setup'?'Ordering is not set up yet. Please contact the kitchen.':'Your order was not sent. Check your connection and try again.'}btn.disabled=false};
+let list=[],stop;
+function board(){const S=['New','Preparing','Delivered'];list.sort((a,b)=>(a.status=='Delivered')-(b.status=='Delivered')||a.ms-b.ms);
+$('#orders').innerHTML=list.map(o=>{const it=(o.items||[]).filter(l=>M[l?.id]).map(l=>({...l,qty:+l.qty||0}));return`<article class="card"><h3>Room ${esc(o.room)}, Tower ${esc(o.tower)}</h3><p>${esc(o.name)}<br>${o.phone?'Phone '+esc(o.phone)+'<br>':''}${esc(new Date(o.ms).toLocaleString('en-IN'))}</p><ul>${it.map(l=>`<li>${l.qty} × ${M[l.id][0]} (${M[l.id][2]?esc(l.spice):'no spice level'})</li>`).join('')}</ul><p>Total ₹${sum(it)}</p><label>Status<select data-o="${esc(o.id)}">${S.map(s=>`<option ${o.status==s?'selected':''}>${s}</option>`).join('')}</select></label></article>`}).join('')||'<p class="card">No orders yet. New orders appear here automatically.</p>'}
+$('#unlock').onclick=async()=>{const pw=$('#pw').value;$('#pw').value='';$('#kerr').textContent='Checking…';
+try{const{U,F,auth,db}=await load();await U.signInWithEmailAndPassword(auth,C.kitchenEmail,pw);stop?.();
+stop=F.onSnapshot(F.collection(db,'orders'),s=>{list=s.docs.map(d=>{const o=d.data({serverTimestamps:'estimate'});return{...o,id:d.id,ms:o.time?.toMillis()||0}});$('#lock').hidden=true;board()},
+()=>{$('#lock').hidden=false;$('#orders').textContent='';$('#kerr').textContent='Orders could not be loaded. Check the database rules and your connection.'})}
+catch(e){$('#kerr').textContent=e=='setup'?'The kitchen is not set up yet. Fill in config.js.':'Sign-in failed. Check the password and your connection.'}};
+$('#orders').onchange=async e=>{const id=e.target.dataset.o;try{const{F,db}=await load();await F.updateDoc(F.doc(db,'orders',id),{status:e.target.value});toast('Status saved')}catch{toast('Status not saved. Try again.');board()}};
+function route(){const v=['menu','cart','kitchen'].includes(location.hash.slice(1))?location.hash.slice(1):'cover';
+for(const s of document.querySelectorAll('section'))s.hidden=s.id!=v;$('header').hidden=$('footer').hidden=v=='cover';if(v!='cart')$('#done').hidden=true;draw();scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+</script></body></html>
