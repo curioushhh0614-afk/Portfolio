@@ -1,10 +1,11 @@
 // Paste your Firebase web app values between the quotes.
+// Firebase web app values for Maggi After Segs.
 window.CONFIG = {
   firebase: {
-    apiKey: "AIza...your key",
-    authDomain: "your-project.firebaseapp.com",
-    projectId: "your-project",
-    appId: "1:1234567890:web:abc123"
+    apiKey: "AIzaSyDtiyz6kSBSffjoyX6KZR53mnE018lty5g",
+    authDomain: "maggi-orders.firebaseapp.com",
+    projectId: "maggi-orders",
+    appId: "1:987108882517:web:e99650b3311fb80556bcdc"
   },
-  kitchenEmail: "kitchen@example.com"
+  kitchenEmail: "maggiorders@gmail.com"
 };
